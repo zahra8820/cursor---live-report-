@@ -40,48 +40,46 @@ export function GmvSection({ sessions }: GmvSectionProps) {
     },
   ];
 
+  const formatIdr = (v: number) => `Rp ${v.toLocaleString("id-ID")}`;
+
   return (
-    <section className="p-4">
-      <h2 className="text-xl font-semibold text-gray-800 mb-4">GMV Performance</h2>
-      <div className="overflow-x-auto mb-4">
-        <table className="min-w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
+    <section className="mb-10">
+      <h2 className="section-title">GMV Performance</h2>
+      <div className="overflow-x-auto mb-6 rounded-xl card-elevated overflow-hidden">
+        <table className="min-w-full text-sm">
           <thead>
-            <tr className="bg-gray-100">
-              <th className="px-3 py-2 text-left">Tanggal</th>
-              <th className="px-3 py-2 text-right">Duration</th>
-              <th className="px-3 py-2 text-right">GMV</th>
-              <th className="px-3 py-2 text-right">GMV/jam</th>
-              <th className="px-3 py-2 text-right">Order</th>
-              <th className="px-3 py-2 text-right">Item Sold</th>
-              <th className="px-3 py-2 text-right">CTR</th>
-              <th className="px-3 py-2 text-right">CO</th>
-              <th className="px-3 py-2 text-right">Conv</th>
-              <th className="px-3 py-2 text-right">ROI</th>
+            <tr className="bg-slate-100">
+              <th className="px-4 py-3 text-left font-semibold text-slate-700">Tanggal</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">Duration</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">GMV</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">GMV/jam</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">Order</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">Item Sold</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">CTR</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">CO</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">Conv</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">ROI</th>
             </tr>
           </thead>
           <tbody>
             {sessions.map((s, i) => (
-              <tr key={i} className="border-t border-gray-200 hover:bg-gray-50">
-                <td className="px-3 py-2">
+              <tr key={i} className="border-t border-slate-200 hover:bg-slate-50/80">
+                <td className="px-4 py-3 font-medium text-slate-800">
                   {s.date.toLocaleDateString("id-ID", {
                     day: "2-digit",
                     month: "short",
                     year: "numeric",
                   })}
                 </td>
-                <td className="px-3 py-2 text-right">{s.durationHours}h</td>
-                <td className="px-3 py-2 text-right">
-                  Rp {s.gmv.toLocaleString("id-ID")}
-                </td>
-                <td className="px-3 py-2 text-right">
-                  Rp {s.gmvPerHour.toLocaleString("id-ID")}
-                </td>
-                <td className="px-3 py-2 text-right">{s.paidOrders}</td>
-                <td className="px-3 py-2 text-right">{s.paidOrders}</td>
-                <td className="px-3 py-2 text-right">{(s.ctr * 100).toFixed(2)}%</td>
-                <td className="px-3 py-2 text-right">{(s.coRate * 100).toFixed(2)}%</td>
-                <td className="px-3 py-2 text-right">{convRate(s).toFixed(2)}%</td>
-                <td className="px-3 py-2 text-right">
+                <td className="px-4 py-3 text-right">{s.durationHours}h</td>
+                <td className="px-4 py-3 text-right">{formatIdr(s.gmv)}</td>
+                <td className="px-4 py-3 text-right">{formatIdr(s.gmvPerHour)}</td>
+                <td className="px-4 py-3 text-right">{s.paidOrders}</td>
+                <td className="px-4 py-3 text-right">{s.paidOrders}</td>
+                <td className="px-4 py-3 text-right">{(s.ctr * 100).toFixed(2)}%</td>
+                <td className="px-4 py-3 text-right">{(s.coRate * 100).toFixed(2)}%</td>
+                <td className="px-4 py-3 text-right">{convRate(s).toFixed(2)}%</td>
+                <td className="px-4 py-3 text-right">
                   {s.adsSpending > 0 ? roi(s).toFixed(1) + "%" : "N/A"}
                 </td>
               </tr>
@@ -89,9 +87,14 @@ export function GmvSection({ sessions }: GmvSectionProps) {
           </tbody>
         </table>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {allMetrics.map((m) => (
-          <ChartCard key={m.key} title={m.key} data={m.data} />
+          <ChartCard
+            key={m.key}
+            title={m.key}
+            data={m.data}
+            formatValue={m.key.includes("GMV") ? (v) => v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(0)}K` : String(v) : undefined}
+          />
         ))}
       </div>
     </section>

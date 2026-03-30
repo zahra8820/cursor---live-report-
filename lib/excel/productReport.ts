@@ -63,13 +63,14 @@ export function parseProductWorkbook(
     creatorUser: col(["creator username", "creatorusername"]),
     creatorNick: col(["creator nickname", "creatornickname"]),
     productId: col(["product id", "productid"]),
+    productName: col(["product name", "productname", "product name"]),
     productInfo: col(["product info", "productinfo"]),
     shopName: col(["shop name", "shopname"]),
     level1: col(["level 1 category", "level1category"]),
     level2: col(["level 2 category", "level2category"]),
-    liveGmv: col(["live direct gmv", "livedirectgmv", "live direct gmv"]),
+    liveGmv: col(["live direct gmv", "livedirectgmv"]),
     liveOrders: col(["live orders", "liveorders"]),
-    liveSold: col(["live products sold", "liveproductssold", "live products sold"]),
+    liveSold: col(["live products sold", "liveproductssold"]),
   };
 
   const products: ProductRow[] = [];
@@ -81,11 +82,18 @@ export function parseProductWorkbook(
     const productId = getCell(row, idx.productId);
     if (productId == null && getCell(row, idx.liveGmv) == null) continue;
 
+    const productInfo = String(getCell(row, idx.productInfo) ?? "").trim();
+    const productName =
+      idx.productName >= 0
+        ? String(getCell(row, idx.productName) ?? "").trim()
+        : productInfo;
+
     products.push({
       creatorUsername: String(getCell(row, idx.creatorUser) ?? "").trim(),
       creatorNickname: String(getCell(row, idx.creatorNick) ?? "").trim(),
       productId: String(productId ?? "").replace(/\s/g, "").trim(),
-      productInfo: String(getCell(row, idx.productInfo) ?? "").trim(),
+      productName: productName || productInfo,
+      productInfo,
       shopName: String(getCell(row, idx.shopName) ?? "").trim(),
       level1Category: String(getCell(row, idx.level1) ?? "").trim(),
       level2Category: String(getCell(row, idx.level2) ?? "").trim(),

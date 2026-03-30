@@ -24,37 +24,35 @@ export function RecommendationsPanel({ sessions }: RecommendationsPanelProps) {
   const captions = getHardSellingCaptions(recs);
 
   return (
-    <section className="p-4">
-      <h2 className="text-xl font-semibold text-gray-800 mb-4">
-        Overview Recommendation
-      </h2>
-      <div className="overflow-x-auto mb-4">
-        <table className="min-w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
+    <section className="mb-10">
+      <h2 className="section-title">Overview Recommendation</h2>
+      <div className="overflow-x-auto mb-6 rounded-xl card-elevated overflow-hidden">
+        <table className="min-w-full text-sm">
           <thead>
-            <tr className="bg-gray-100">
-              <th className="px-3 py-2 text-left">Metric yang perlu di-improve</th>
-              <th className="px-3 py-2 text-left">Alasan</th>
-              <th className="px-3 py-2 text-left">Cara improvement</th>
+            <tr className="bg-slate-100">
+              <th className="px-4 py-3 text-left font-semibold text-slate-700">Metric yang perlu di-improve</th>
+              <th className="px-4 py-3 text-left font-semibold text-slate-700">Alasan</th>
+              <th className="px-4 py-3 text-left font-semibold text-slate-700">Cara improvement</th>
             </tr>
           </thead>
           <tbody>
             {recs.map((r, i) => (
-              <tr key={i} className="border-t border-gray-200 hover:bg-gray-50">
-                <td className="px-3 py-2 font-medium">{r.metric}</td>
-                <td className="px-3 py-2 text-gray-600">{r.reason}</td>
-                <td className="px-3 py-2 text-gray-700">{r.strategy}</td>
+              <tr key={i} className="border-t border-slate-200 hover:bg-slate-50/80">
+                <td className="px-4 py-3 font-semibold text-slate-800">{r.metric}</td>
+                <td className="px-4 py-3 text-slate-600">{r.reason}</td>
+                <td className="px-4 py-3 text-slate-700">{r.strategy}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <div className="p-4 rounded-2xl shadow-sm border border-gray-200 bg-gray-50">
-        <h3 className="text-sm font-medium text-gray-700 mb-2">
+      <div className="p-5 rounded-xl card-elevated bg-amber-50/50">
+        <h3 className="text-sm font-semibold text-slate-800 mb-3">
           Caption untuk share ke brand
         </h3>
-        <ul className="list-disc list-inside space-y-1 text-sm text-gray-600">
+        <ul className="list-disc list-inside space-y-2 text-slate-700">
           {captions.map((c, i) => (
-            <li key={i}>{c}</li>
+            <li key={i} className="leading-relaxed">{c}</li>
           ))}
         </ul>
       </div>

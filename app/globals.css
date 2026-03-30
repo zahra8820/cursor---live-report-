@@ -1,8 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f1f5f9;
+  --foreground: #0f172a;
+  --card-bg: #ffffff;
+  --accent: #0f172a;
+  --accent-muted: #334155;
+  --border: #e2e8f0;
+  --header-bg: #0f172a;
+  --header-fg: #f8fafc;
+  --chart-primary: #1e40af;
+  --chart-secondary: #6366f1;
+  --success: #059669;
+  --warning: #d97706;
 }
 
 @theme inline {
@@ -15,7 +25,33 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--chart-primary);
+  display: inline-block;
+}
+
+.card-elevated {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+}
+
+/*
+ * Next.js injects <nextjs-portal> in dev (not rendered from app components).
+ * Offsets below mirror browser-preview tweaks; values are viewport-specific.
+ */
+nextjs-portal {
+  left: 20px;
+  top: 498px;
 }
 
 /* Print styles for PDF export */

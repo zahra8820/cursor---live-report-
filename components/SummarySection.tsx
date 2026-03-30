@@ -60,56 +60,57 @@ export function SummarySection({ sessions }: SummarySectionProps) {
         : "Breakdown data berdasarkan periode terpilih.";
 
   return (
-    <section className="p-4">
-      <h2 className="text-xl font-semibold text-gray-800 mb-4">
-        Summary & Insight Analysis
-      </h2>
-      <div className="flex flex-wrap gap-2 mb-4">
+    <section className="mb-10">
+      <h2 className="section-title">Summary & Insight Analysis</h2>
+      <div className="flex flex-wrap gap-2 mb-5">
         {PERIOD_OPTIONS.map((o) => (
           <button
             key={o.value}
             type="button"
             onClick={() => setPeriod(o.value)}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium ${
+            className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
               period === o.value
-                ? "bg-gray-800 text-white"
-                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                ? "bg-slate-900 text-white"
+                : "bg-slate-200 text-slate-700 hover:bg-slate-300"
             }`}
           >
             {o.label}
           </button>
         ))}
       </div>
-      <div className="mb-4">
-        <ChartCard title="GMV per Periode" data={chartData} type="line" />
+      <div className="mb-6">
+        <ChartCard
+          title="GMV per Periode"
+          data={chartData}
+          type="line"
+          formatValue={(v) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : `${(v / 1e3).toFixed(0)}K`)}
+        />
       </div>
-      <div className="overflow-x-auto mb-4">
-        <table className="min-w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
+      <div className="overflow-x-auto mb-6 rounded-xl card-elevated overflow-hidden">
+        <table className="min-w-full text-sm">
           <thead>
-            <tr className="bg-gray-100">
-              <th className="px-3 py-2 text-left">Periode</th>
-              <th className="px-3 py-2 text-right">GMV</th>
-              <th className="px-3 py-2 text-right">Orders</th>
-              <th className="px-3 py-2 text-right">Followers</th>
+            <tr className="bg-slate-100">
+              <th className="px-4 py-3 text-left font-semibold text-slate-700">Periode</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">GMV</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">Orders</th>
+              <th className="px-4 py-3 text-right font-semibold text-slate-700">Followers</th>
             </tr>
           </thead>
           <tbody>
             {aggregated.map((a, i) => (
-              <tr key={i} className="border-t border-gray-200 hover:bg-gray-50">
-                <td className="px-3 py-2">{a.label}</td>
-                <td className="px-3 py-2 text-right">
-                  Rp {a.gmv.toLocaleString("id-ID")}
-                </td>
-                <td className="px-3 py-2 text-right">{a.orders}</td>
-                <td className="px-3 py-2 text-right">{a.followers}</td>
+              <tr key={i} className="border-t border-slate-200 hover:bg-slate-50/80">
+                <td className="px-4 py-3 font-medium">{a.label}</td>
+                <td className="px-4 py-3 text-right">Rp {a.gmv.toLocaleString("id-ID")}</td>
+                <td className="px-4 py-3 text-right">{a.orders}</td>
+                <td className="px-4 py-3 text-right">{a.followers}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <div className="p-4 rounded-2xl shadow-sm border border-gray-200 bg-gray-50">
-        <h3 className="text-sm font-medium text-gray-700 mb-2">Insight</h3>
-        <p className="text-sm text-gray-600">{insight}</p>
+      <div className="p-5 rounded-xl card-elevated bg-blue-50/30">
+        <h3 className="text-sm font-semibold text-slate-800 mb-2">Insight</h3>
+        <p className="text-slate-600 leading-relaxed">{insight}</p>
       </div>
     </section>
   );

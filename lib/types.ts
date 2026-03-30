@@ -26,6 +26,7 @@ export interface ProductRow {
   creatorUsername: string;
   creatorNickname: string;
   productId: string;
+  productName: string;
   productInfo: string;
   shopName: string;
   level1Category: string;
